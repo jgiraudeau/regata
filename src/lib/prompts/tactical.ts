@@ -24,6 +24,9 @@ function formatCurrents(currents: CurrentGrid | undefined): string {
     return 'Données de courants non disponibles pour cette zone.';
   }
   return currents.timeSlices.map((slice) => {
+    if (slice.points.length === 0) {
+      return `${slice.label} (${slice.time}) — Étale / renverse (courant quasi nul)`;
+    }
     const avgSpeed = slice.points.reduce((s, p) => s + p.speed, 0) / slice.points.length;
     const avgDir = slice.points.reduce((s, p) => s + p.direction, 0) / slice.points.length;
     return `${slice.label} (${slice.time}) — Courant moyen ${avgSpeed.toFixed(1)} kts, direction ${avgDir.toFixed(0)}°`;
